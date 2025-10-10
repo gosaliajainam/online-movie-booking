@@ -1,0 +1,134 @@
+/* css/contact.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display.swap');
+
+:root {
+    --theme-primary-blue: #3498db;
+    --theme-text-dark: #212529;
+    --theme-light-gray-bg: #f8f9fa;
+    --theme-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    --theme-border-color: #dee2e6;
+}
+
+body {
+    background-color: #fff;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+/* ============================================= */
+/* Map Section                                   */
+/* ============================================= */
+.map-section {
+    height: 450px;
+    width: 100%;
+}
+.map-section iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* filter: grayscale(100%) invert(92%) contrast(83%); Modern monochrome map style */
+}
+
+
+/* ============================================= */
+/* Contact Info & Form Section                   */
+/* ============================================= */
+.contact-form-section {
+    padding: 80px 0;
+}
+
+/* Heading Style with Vertical Bar */
+.section-heading-bar {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--theme-text-dark);
+    text-transform: uppercase;
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 40px;
+}
+.section-heading-bar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 90%;
+    background-color: var(--theme-primary-blue);
+    border-radius: 3px;
+}
+
+/* Contact Info Cards */
+.contact-info-card {
+    background-color: var(--theme-light-gray-bg);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    height: 100%;
+    border: 1px solid var(--theme-border-color);
+}
+.contact-info-card .icon {
+    font-size: 2.5rem;
+    color: var(--theme-primary-blue);
+    margin-bottom: 20px;
+}
+.contact-info-card h5 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--theme-text-dark);
+    margin-bottom: 10px;
+}
+.contact-info-card p,
+.contact-info-card p a {
+    color: #6c757d;
+    font-size: 16px;
+    line-height: 1.7;
+    text-decoration: none;
+    margin: 0;
+}
+.contact-info-card p a:hover {
+    color: var(--theme-primary-blue);
+}
+
+/* Contact Form */
+.contact-form {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--theme-card-shadow);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--theme-text-dark);
+}
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid var(--theme-border-color);
+}
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+    border-color: var(--theme-primary-blue);
+}
+.btn-primary {
+    background-color: var(--theme-primary-blue);
+    border-color: var(--theme-primary-blue);
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 8px;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .contact-form {
+        margin-top: 40px;
+    }
+}

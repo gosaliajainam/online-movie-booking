@@ -1,202 +1,192 @@
 <!DOCTYPE html>
-<!-- Designined by CodingLab - youtube.com/codinglabyt -->
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8">
-    <title> Responsive Registration Form | CodingLab </title>
-    <link rel="stylesheet" href="css/register.css">
-    <script src="js/jquery.min.js"></script>
-
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   </head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="css/register.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
 <body>
 
-  <div class="container">
-    <center><a href="./index.html"><img src="img/logo.png" alt="" style="margin-top: 80px; width: 50%;"></a></center>
+<div class="register-container">
+    <center><a href="./index.html"><img src="img/logo.png" alt="Logo"></a></center>
     <div class="title">Registration</div>
     <div class="content">
-      <form id="form" action="register.php" method="post" enctype="multipart/form-data" onsubmit="return validate();">
-        <div class="user-details">
-          <div class="input-box">
-            <span class="details">UserName</span>
-            <input type="text" id="username" name="username" placeholder="Enter your name">
-            <p id="nameerror"></p>
-          </div>
-          <div class="input-box">
-            <span class="details">Email</span>
-            <input type="text" id="email" name="email" placeholder="Enter your Email">
-            <p id="emailerror"></p>
-          </div>
-          <div class="input-box">
-            <span class="details">Phone Number</span>
-            <input type="text" id="number" name="number" placeholder="Enter your Phone Number">
-          	<p id="numbererror"></p>
-          </div>
-          <div class="input-box">
-            <span class="details">City</span>
-            <input type="text" id="city" name="city" placeholder="Enter your City">
-          	<p id="cityerror"></p>
-          </div>
-          <div class="input-box">
-            <span class="details">Password</span>
-            <input type="password" id="password" name="password" placeholder="Enter your password">
-          	<p id="passworderror"></p>
-          </div>
-          <div class="input-box">
-            <span class="details">Confirm Password</span>
-            <input type="password" id="cpassword" name="cpassword" placeholder="Confirm your password">
-          	<p id="cpassworderror"></p>
-          </div>
-          <div class="input-box">
-            <span class="details">Image uploaded (Option)</span>
-            <input type="file" id="image" name="image">
-          </div>
-        </div>
-        <p id="error_para" ></p>
-        <div id="err"></div>
-        <div class="button">
-          <input type="submit" value="Register" id="submit" name="submit">
-        </div>
-      </form>
+        <form id="form" method="post" enctype="multipart/form-data">
+            <div class="user-details">
+
+                <!-- Username -->
+                <div class="input-box username-box">
+                    <span class="details">User Name :</span>
+                    <input type="text" id="username" name="username" placeholder="Enter your name" autocomplete="off">
+                    <p id="nameerror" class="text-danger"></p>
+                    <div id="username-suggestions"></div>
+
+                </div>
+
+                <!-- Email -->
+                <div class="input-box">
+                    <span class="details">Email :</span>
+                    <input type="text" id="email" name="email" placeholder="Enter your Email">
+                    <p id="emailerror" class="text-danger"></p>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="input-box">
+                    <span class="details">Phone Number :</span>
+                    <input type="text" id="number" name="number" maxlength="10" placeholder="Enter your Phone Number">
+                    <p id="numbererror" class="text-danger"></p>
+                </div>
+
+                <!-- City -->
+                <div class="input-box">
+                    <span class="details">City :</span>
+                    <input type="text" id="city" name="city" placeholder="Enter your City">
+                    <p id="cityerror" class="text-danger"></p>
+                </div>
+
+                <!-- Password -->
+                <div class="input-box">
+                    <span class="details">Password :</span>
+                    <input type="password" id="password" name="password" placeholder="Enter your password">
+                    <p id="passworderror" class="text-danger"></p>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-box">
+                    <span class="details">Confirm Password :</span>
+                    <input type="password" id="cpassword" name="cpassword" placeholder="Confirm your password">
+                    <p id="cpassworderror" class="text-danger"></p>
+                </div>
+
+                <!-- Profile Picture -->
+                <div class="input-box">
+                    <span class="details">Profile Picture:</span>
+                    <input type="file" id="image" name="image">
+                </div>
+
+            </div>
+
+            <div id="err" class="text-danger"></div>
+            <div class="button">
+                <input type="submit" value="Register" id="submit" name="submit">
+            </div>
+        </form>
     </div>
-  </div>
-<script type="text/javascript">
-  function validate()
-{
- var error="";
- var name = document.getElementById( "username" );
- var email = document.getElementById( "email" );
- var number = document.getElementById( "number" );
- var city = document.getElementById( "city" );
- var password = document.getElementById( "password" );
- var cpassword = document.getElementById( "cpassword" );
+</div>
 
- if( name.value == "" )
- {
-  error = " <font color='red'>!Requrie Name.</font> ";
-  document.getElementById( "nameerror" ).innerHTML = error;
-  return false;
- }
- if(name.value.length <= 2) 
-{
-   error = " <font color='red'>!please not allow 2 and 20 chaecter</font> ";
- 
-  document.getElementById( "nameerror" ).innerHTML = error;
-  return false;
- 
-}
-if(!isNaN(name.value)) 
-{
-   error = " <font color='red'>!please only charecter allowed</font> ";
- 
-  document.getElementById( "nameerror" ).innerHTML = error;
-  return false;
- 
-}
+<script>
+$(document).ready(function(){
+    $("#username-suggestions").hide();
+    $("#nameerror").hide();
+    // Username availability check + suggestions
+    $('#username').on('keyup', function() {
+        var username = $(this).val().trim();
+        if(username.length>0){
+            $.post('register.php', {check_username: username}, function(data){
+                if(data.startsWith("Username already taken")){
+                    $("#nameerror").text("Username already taken");
+                    var suggestions = data.replace("Username already taken. Try: ","").split(",");
+                    var html = "";
+                    suggestions.forEach(function(s){
+                       html += "<div class='username-suggest'>"+s.trim()+"</div>";
+                    });
+                    $("#username-suggestions").html(html).show();
+                } else {
+                    $("#username-suggestions").hide();
+                    $("#nameerror").text("");
+                }
+            });
+        } else {
+            $("#username-suggestions").hide();
+            $("#nameerror").text("");
+        }
+    });
 
+    // Click handler for dynamically added suggestions
+    $(document).on("click", ".username-suggest", function(){
+        $("#username").val($(this).text());
+        $("#username-suggestions").hide();
+        $("#nameerror").text("");
+    });
 
+    // Hide suggestions if clicked outside
+    $(document).click(function(e){
+        if(!$(e.target).closest("#username, #username-suggestions").length)
+            $("#username-suggestions").hide();
+    });
 
+    // AJAX form submit
+    $("#form").on("submit", function(e){
+        e.preventDefault();
+        $("#nameerror, #emailerror, #numbererror, #cityerror, #passworderror, #cpassworderror, #err").html("");
 
+        if(!validate()) return;
 
+        var formData = new FormData(this);
 
- else if( email.value == "")
- {
-  error = " <font color='red'>!Requrie Email.</font> ";
-  document.getElementById( "emailerror" ).innerHTML = error;
-  return false;
- }
- else if( email.value.indexOf('@') <= 0 )
- {
-  error = " <font color='red'>! ** @ invail position</font> ";
-  document.getElementById( "emailerror" ).innerHTML = error;
-  return false;
- }
+        $.ajax({
+            url: 'register.php',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(response){
+                response = response.trim();
+                if(response === "success"){
+                    alert("Registration successful!");
+                    window.location.href = "login_form.php";
+                } else if(response.includes("Username already taken")){
+                    $("#nameerror").text(response);
+                } else if(response.includes("email")){
+                    $("#emailerror").text(response);
+                } else if(response.includes("Password")){
+                    $("#passworderror").text(response);
+                } else {
+                    $("#err").text(response);
+                }
+            },
+            error: function(){
+                $("#err").text("Something went wrong. Try again!");
+            }
+        });
+    });
 
- else if ((email.value.charAt(email.value.length-4)!='.') && (email.value.charAt(email.value.length-3)!='.'))
- {
-  error = " <font color='red'>! ** . invaild position</font> ";
-  document.getElementById( "emailerror" ).innerHTML = error;
-  return false;
- }
+});
 
+// Validation function
+function validate(){
+    var name = $("#username").val().trim();
+    var email = $("#email").val().trim();
+    var number = $("#number").val().trim();
+    var city = $("#city").val().trim();
+    var password = $("#password").val().trim();
+    var cpassword = $("#cpassword").val().trim();
+    var isValid = true;
 
+    $("#nameerror,#emailerror,#numbererror,#cityerror,#passworderror,#cpassworderror").html("");
 
+    if(name==""){ $("#nameerror").html("!Required Name."); isValid=false;}
+    if(name.length<3 || name.length>20){ $("#nameerror").html("!Username must be 3-20 characters."); isValid=false;}
+    if(!isNaN(name)){ $("#nameerror").html("!Username must contain only letters."); isValid=false;}
 
+    if(email==""){ $("#emailerror").html("!Required Email."); isValid=false;}
+    if(email.indexOf('@')<=0 || (email.charAt(email.length-4)!='.' && email.charAt(email.length-3)!='.')){ $("#emailerror").html("!Invalid Email format."); isValid=false;}
 
+    if(number==""){ $("#numbererror").html("!Required Phone Number."); isValid=false;}
+    if(number.length!=10 || isNaN(number)){ $("#numbererror").html("!Phone number must be 10 digits."); isValid=false;}
 
- else if( number.value == "")
- {
-  error = " <font color='red'>!Requrie Name.</font> ";
-  document.getElementById( "numbererror" ).innerHTML = error;
-  return false;
- }
-else if( number.value.length!=10)
- {
-  error = " <font color='red'>! ** mobile number must 10 digit</font> ";
-  document.getElementById( "numbererror" ).innerHTML = error;
-  return false;
- }
+    if(city==""){ $("#cityerror").html("!Required City."); isValid=false;}
 
-else if(isNaN(number.value)){
-  error = " <font color='red'>! ** mobile number must be not allow charecter</font> ";
-  document.getElementById( "numbererror" ).innerHTML = error;
-  return false;
-}
+    var passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    if(password==""){ $("#passworderror").html("!Password required."); isValid=false;}
+    else if(!passwordRegex.test(password)){ $("#passworderror").html("Password must be at least 8 chars with uppercase, lowercase, number, special."); isValid=false;}
 
+    if(cpassword==""){ $("#cpassworderror").html("!Confirm password required."); isValid=false;}
+    else if(cpassword!=password){ $("#cpassworderror").html("!Confirm password does not match."); isValid=false;}
 
-
-
- else if( city.value == "" )
- {
-  error = " <font color='red'>!Requrie Name.</font> ";
-  document.getElementById( "cityerror" ).innerHTML = error;
-  return false;
- }
-
- else if( password.value == "" )
- {
-  error = " <font color='red'>!Requrie Name.</font> ";
-  document.getElementById( "passworderror" ).innerHTML = error;
-  return false;
- }
-
-  if(password.value.length <= 2) 
-{
-   error = " <font color='red'>!not allow 2 and 10 chaecter</font> ";
- 
-  document.getElementById( "passworderror" ).innerHTML = error;
-  return false;
- 
-}
-  if(password.value.length >= 10) 
-{
-   error = " <font color='red'>!not allow 2 and 10 chaecter</font> ";
- 
-  document.getElementById( "passworderror" ).innerHTML = error;
-  return false;
- 
-}
-
-
-else if( cpassword.value == "" )
- {
-  error = " <font color='red'>!Requrie Name.</font> ";
-  document.getElementById( "cpassworderror" ).innerHTML = error;
-  return false;
- }
-
-else if( cpassword.value != password.value)
- {
-  error = " <font color='red'>!Conform Password Not Match.</font> ";
-  document.getElementById( "cpassworderror" ).innerHTML = error;
-  return false;
- }
-
- else
- {
-  return true;
- }
+    return isValid;
 }
 </script>
 </body>

@@ -1,0 +1,152 @@
+/* css/allmovie.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display.swap');
+
+:root {
+    --theme-primary-blue: #3498db;
+    --theme-text-dark: #212529;
+    --theme-light-gray-bg: #f8f9fa;
+    --theme-border-color: #dee2e6;
+}
+
+body { font-family: 'Nunito Sans', sans-serif; }
+
+/* --- Page Banner --- */
+/* --- Page Banner --- */
+.page-banner {
+    position: relative; /* Required for the overlay */
+    padding: 150px 0; /* Increased padding for better visual effect */
+    text-align: center;
+    color: #fff; /* Changed text color to white */
+
+    /* Image background properties */
+    background-image: url('../image/allmovie.jpeg'); /* Assumes image is in an 'image' folder */
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed; /* Optional: creates a parallax effect on scroll */
+}
+
+/* This creates the dark overlay on top of the image */
+.page-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black overlay */
+    z-index: 1;
+}
+
+/* This ensures the text sits on top of the overlay */
+.page-banner .container {
+    position: relative;
+    z-index: 2;
+}
+.page-banner h1 { font-size: 60px; font-weight: 800; color: #bebebea0; }
+.page-banner p { font-size: 18px; color: #cecece; }
+
+/* --- Filter Section --- */
+.filter-section {
+    padding: 40px 0;
+    background-color: #fff;
+    border-bottom: 1px solid var(--theme-border-color);
+}
+.btn-filter-toggle {
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 25px;
+    border-radius: 50px;
+    background-color: var(--theme-primary-blue);
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+.btn-filter-toggle:hover {
+    background-color: #2980b9;
+}
+.btn-filter-toggle .fa-sliders { margin-right: 8px; }
+
+.filter-controls {
+    background-color: var(--theme-light-gray-bg);
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border: 1px solid var(--theme-border-color);
+}
+.filter-controls .form-control,
+.filter-controls .form-select {
+    border-radius: 8px;
+    height: 48px;
+}
+.filter-controls .btn-dark {
+    height: 48px;
+    border-radius: 8px;
+}
+
+/* --- Movie Grid Section --- */
+.movie-grid-section { padding: 60px 0; }
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+/* --- Movie Card --- */
+.movie-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+.movie-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+.movie-card-poster {
+    position: relative;
+    background-color: #e9ecef; /* Placeholder color */
+}
+.movie-card-poster img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+.movie-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.movie-card:hover .movie-card-overlay { opacity: 1; }
+
+.btn-view-details {
+    background-color: var(--theme-primary-blue);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+.movie-card:hover .btn-view-details { transform: translateY(0); }
+
+.movie-card-info { padding: 20px; text-align: center; }
+.movie-card-info h5 { font-size: 18px; font-weight: 700; color: var(--theme-text-dark); margin-bottom: 5px; }
+.movie-card-info p { font-size: 14px; color: #6c757d; margin: 0; }
+
+/* Responsive */
+@media (max-width: 767px) {
+    .movie-card { flex: 0 0 180px; }
+    .movie-card-poster img { height: 270px; }
+}

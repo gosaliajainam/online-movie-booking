@@ -22,10 +22,10 @@ if (!isset($_SESSION['admin'])) {
 
       <div class="row">
       	<div class="col-10">
-      		<h2>Feedback</h2>
+      		<h2>Theater and Shows</h2>
       	</div>
       	<div class="col-2">
-          <button data-toggle="modal" data-target="#add_show" class="btn btn-primary btn-sm">Add Show</button>
+          <button data-bs-toggle="modal" data-bs-target="#add_show" class="btn btn-primary btn-sm">Add Show</button>
         </div>
        
         
@@ -38,6 +38,7 @@ if (!isset($_SESSION['admin'])) {
               <th>id</th>
               <th>Show</th>
               <th>Theater</th>
+              <th>Edit and Delete</th>
             </tr>
           </thead>
           <tbody id="product_list">
@@ -53,8 +54,8 @@ if (mysqli_num_rows($result) > 0) {
               <td><?php echo $row['show'];?></td>
               <td><?php echo $row['theater'];?></td>
               <td>
-                  <button data-toggle="modal" data-target="#update_show<?php echo $row['id'];?>" class="btn btn-primary btn-sm">Edit Show</button>
-                  <button data-toggle="modal" data-target="#delete_show<?php echo $row['id'];?>" class="btn btn-danger btn-sm">Delete Show</button>
+                  <button data-bs-toggle="modal" data-bs-target="#update_show<?php echo $row['id'];?>" class="btn btn-primary btn-sm">Edit Show</button>
+                  <button data-bs-toggle="modal" data-bs-target="#delete_show<?php echo $row['id'];?>" class="btn btn-danger btn-sm">Delete Show</button>
                </td>
                 </tr>
                <div class="modal fade" id="update_show<?php echo $row['id'];?>" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -62,7 +63,7 @@ if (mysqli_num_rows($result) > 0) {
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Edit Show</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -91,7 +92,7 @@ if (mysqli_num_rows($result) > 0) {
             
             <div class="col-12">
             
-              <input type="submit" name="updatetime" id="updatetime" value="update" class="btn btn-primary">
+              <input type="submit" name="updatetime" id="updatetime" value="Update" class="btn btn-primary">
             </div>
           </div>
           
@@ -106,7 +107,7 @@ if (mysqli_num_rows($result) > 0) {
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Delete Movie</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -144,7 +145,7 @@ if (mysqli_num_rows($result) > 0) {
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Add Product</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>

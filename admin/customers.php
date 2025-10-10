@@ -26,7 +26,7 @@ if (!isset($_SESSION['admin'])) {
       		<h2>Customers</h2>
       	</div>
         <div class="col-2">
-          <button data-toggle="modal" data-target="#add_custemer_modal" class="btn btn-primary btn-sm">Add Movie</button>
+          <!--<button data-bs-toggle="modal" data-bs-target="#add_custemer_modal" class="btn btn-primary btn-sm">Add Movie</button>-->
         </div>
       </div>
       
@@ -44,14 +44,16 @@ if (!isset($_SESSION['admin'])) {
               <th>Price</th>
               <th>Payment Date</th>
               <th>Booking Date</th>
-              <th>Custemer</th>
+              <th>Customer</th>
+              <th>Status</th>
+              <th>Refunded Amount</th>
             </tr>
           </thead>
           <tbody id="customer_list">
            <tbody id="product_list">
             <?php
 include_once 'Database.php';
-$result = mysqli_query($conn,"SELECT c.id,c.movie,c.booking_date,c.show_time,c.seat,c.totalseat,c.price,c.payment_date,c.custemer_id,u.username,t.theater FROM customers c INNER JOIN user u on c.uid = u.id INNER JOIN theater_show t on c.show_time = t.show");
+$result = mysqli_query($conn,"SELECT c.id,c.movie,c.booking_date,c.show_time,c.seat,c.totalseat,c.price,c.payment_date,c.custemer_id,c.status,c.refund_amount,u.username,t.theater FROM customers c INNER JOIN user u on c.uid = u.id INNER JOIN theater_show t on c.show_time = t.show");
 
 if (mysqli_num_rows($result) > 0) {
   while($row = mysqli_fetch_array($result)) {
@@ -68,6 +70,9 @@ if (mysqli_num_rows($result) > 0) {
               <td><?php echo $row['price'];?></td>
               <td><?php echo $row['payment_date'];?></td>
               <td><?php echo $row['custemer_id'];?></td>
+              <td><?php echo $row['status'];?></td>
+              <td><?php echo $row['refund_amount'] ?? '0.00';?></td>
+
                             
             </tr>
             <?php
@@ -89,7 +94,7 @@ if (mysqli_num_rows($result) > 0) {
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Add Movie</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>

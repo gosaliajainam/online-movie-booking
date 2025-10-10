@@ -1,0 +1,123 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap');
+
+/* --- 2. Theme Variables (from Booking Page) --- */
+:root {
+    --primary-blue: #3498db;
+    --primary-blue-darker: #2980b9;
+    --dark-slate: #5D6D7E;
+    --text-dark: #34495E;
+    --light-gray-bg: #f8f9fa;
+    --white-card-bg: #ffffff;
+    --border-color: #e2e2e2;
+    --error-color: #e74c3c;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    --focus-shadow-color: rgba(52, 152, 219, 0.25);
+}
+
+/* --- 3. Base Styles --- */
+body, html {
+    margin: 0;
+    /* UPDATED: Changed font family */
+    font-family: 'Nunito Sans', sans-serif;
+    min-height: 100vh;
+}
+
+/* Background wrapper (matches booking page background) */
+.parent-container {
+    background-color: var(--light-gray-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* Login card (matches booking page card style) */
+.login-card {
+    background-color: var(--white-card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+/* Card Title */
+.login-card-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-dark);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Spacing for form elements */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* Labels (matches blue labels in summary) */
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700; /* Bolder label */
+    color: var(--primary-blue);
+}
+
+/* Inputs */
+.login-card .form-control {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card .form-control:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 5px var(--focus-shadow-color);
+}
+
+/* Button (matches "Payment Now" button) */
+.login-card .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-weight: 700;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.login-card .btn-primary {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.login-card .btn-primary:hover {
+    background-color: var(--primary-blue-darker);
+}
+
+/* Error/Message fields */
+#message {
+    min-height: 1.2rem;
+    font-size: 0.875rem;
+    color: var(--error-color);
+    text-align: center;
+    margin-top: -1rem;
+    margin-bottom: 1rem;
+}
+@media (max-width: 480px) {
+    .login-card {
+        padding: 2rem 1.5rem;
+    }
+}

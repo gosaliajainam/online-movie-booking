@@ -1,7 +1,7 @@
 <?php include "./templates/top.php"; ?>
 
 <?php include "./templates/navbar.php"; ?>
-
+<link rel="stylesheet" href="css/register.css">
 <div class="container">
 	<div class="row justify-content-center" style="margin:100px 0;">
 		<div class="col-md-4">
@@ -44,7 +44,7 @@
 	$(".register-btn").on("click", function(){
 
 		$.ajax({
-			url : '../admin/classes/Credentials.php',
+			url : 'Credentials.php',
 			method : "POST",
 			data : $("#admin-register-form").serialize(),
 			success : function(response){
@@ -53,7 +53,10 @@
 				if (resp.status == 202) {
 					$("#admin-register-form").trigger("reset");
 					$(".message").html('<span class="text-success">'+resp.message+'</span>');
-				}else if(resp.status == 303){
+					setTimeout(function(){
+						window.location.href = 'index.php';
+					}, 1000); // 1-second delay before redirect
+				} else if(resp.status == 303){
 					$(".message").html('<span class="text-danger">'+resp.message+'</span>');
 				}
 			}

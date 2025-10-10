@@ -1,0 +1,301 @@
+/* css/about.css (FINAL VERSION with Banner, Features, and Feedback Styles) */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap');
+
+:root {
+    --theme-primary-blue: #3498db;
+    --theme-text-dark: #34495E;
+    --theme-light-gray-bg: #f8f9fa;
+    --theme-card-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    --theme-border-color: #e9ecef;
+    --theme-paragraph-color: #57585A;
+}
+
+body {
+    font-family: "Nunito Sans", sans-serif;
+    background-color: #fff;
+}
+
+p {
+    color: var(--theme-paragraph-color);
+    line-height: 1.7;
+}
+
+h1{
+    color: #f8f9fa;
+}
+
+/* ============================================= */
+/* Full-Width Page Banner Style                  */
+/* ============================================= */
+.page-banner {
+    position: relative;
+    padding: 140px 0;
+    color: #fff;
+    text-align: center;
+    background-size: cover;
+    background-position: center center;
+}
+
+.page-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(64, 28, 80, 0.85), rgba(137, 76, 150, 0.85));
+    z-index: 1;
+}
+
+.page-banner .banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.page-banner h1 {
+    font-size: 60px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.page-banner p {
+    font-size: 18px;
+    color: #fff;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ============================================= */
+/* Reusable Heading Style with Vertical Bar      */
+/* ============================================= */
+.section-heading-bar {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--theme-text-dark);
+    text-transform: uppercase;
+    position: relative;
+    padding-left: 25px;
+    text-align: left;
+    margin: 0;
+}
+
+.section-heading-bar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 90%;
+    background-color: var(--theme-primary-blue);
+    border-radius: 3px;
+}
+
+/* ============================================= */
+/* Main About Section (Content below banner)     */
+/* ============================================= */
+.about-main-section {
+    padding: 80px 0;
+}
+
+.about-main-section .about-image {
+    border-radius: 12px;
+    box-shadow: var(--theme-card-shadow);
+    overflow: hidden;
+}
+
+.about-main-section .about-text p {
+    font-size: 16px;
+    text-align: justify;
+}
+
+/* ============================================= */
+/* Features Section ("Serving Happiness")        */
+/* ============================================= */
+.features-section {
+    padding: 80px 0;
+    background-color: var(--theme-light-gray-bg);
+}
+
+.section-title {
+    margin-bottom: 50px;
+    text-align: left;
+}
+
+/* Modern Card Design (For Features) */
+.feature-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: var(--theme-card-shadow);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card .card-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.feature-card .card-content {
+    padding: 30px;
+    flex-grow: 1;
+}
+
+.feature-card .card-content h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--theme-text-dark);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+
+/* ============================================= */
+/* NEW: FEEDBACK SECTION STYLES                  */
+/* ============================================= */
+.feedback-section {
+    padding: 80px 0;
+}
+
+.feedback-card {
+    background-color: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--theme-border-color, #e9ecef);
+    box-shadow: var(--theme-card-shadow, 0 4px 15px rgba(0, 0, 0, 0.07));
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-card .feedback-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--theme-border-color, #e9ecef);
+}
+
+.feedback-card .feedback-header h5 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--theme-text-dark, #34495E);
+}
+
+.feedback-card .rating {
+    font-size: 16px;
+    color: #ffc107; /* Gold color for stars */
+}
+
+.feedback-card .feedback-message {
+    margin: 0;
+    font-style: italic;
+    color: var(--theme-paragraph-color, #57585A);
+    flex-grow: 1;
+    position: relative;
+    padding-left: 20px;
+}
+
+.feedback-card .feedback-message::before {
+    content: '\201C'; /* Left double quotation mark */
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 2em;
+    line-height: 1;
+    color: var(--theme-primary-blue, #3498db);
+}
+
+/* NEW: Adds the closing quotation mark */
+.feedback-card .feedback-message::after {
+    content: '\201D'; /* Right double quotation mark */
+    position: absolute;
+    right: 0;
+    bottom: -0.2em; /* Adjust position slightly below the text */
+    font-size: 2em;
+    line-height: 1;
+    color: var(--theme-primary-blue, #3498db);
+}
+
+
+/* ============================================= */
+/* RESPONSIVE STYLES                             */
+/* ============================================= */
+
+/* For Tablets and smaller devices (<= 991px) */
+@media (max-width: 991.98px) {
+    .about-main-section .about-text {
+        text-align: center;
+    }
+    .section-heading-bar {
+        text-align: center;
+        padding-left: 0;
+    }
+    .section-heading-bar::before {
+        left: 50%;
+        top: -20px;
+        transform: translateX(-50%);
+        width: 70px;
+        height: 4px;
+    }
+    .about-main-section .about-image {
+        margin-top: 40px;
+    }
+}
+
+/* For Mobile Phones (<= 767px) */
+@media (max-width: 767.98px) {
+    /* Banner adjustments */
+    .page-banner {
+        padding: 100px 0;
+    }
+    .page-banner h1 {
+        font-size: 40px;
+    }
+    .page-banner p {
+        font-size: 16px;
+    }
+
+    /* Section padding adjustments */
+    .about-main-section,
+    .features-section,
+    .feedback-section {
+        padding: 60px 0;
+    }
+    
+    /* Heading adjustments */
+    .section-heading-bar {
+        font-size: 24px;
+    }
+
+    /* Card adjustments */
+    .feature-card,
+    .feedback-card {
+        margin-bottom: 30px;
+    }
+
+    /* Ensure last card in each section doesn't have bottom margin */
+    .features-section .row .col-lg-4:last-child .feature-card,
+    .feedback-section .row .col-lg-4:last-child .feedback-card {
+        margin-bottom: 0;
+    }
+}

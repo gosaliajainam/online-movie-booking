@@ -3,7 +3,7 @@ $(document).ready(function(){
 	$(".register-btn").on("click", function(){
 
 		$.ajax({
-			url : '../admin/classes/Credentials.php',
+			url : '../admin/Credentials.php',
 			method : "POST",
 			data : $("#admin-register-form").serialize(),
 			success : function(response){

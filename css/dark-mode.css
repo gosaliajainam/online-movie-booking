@@ -1,0 +1,353 @@
+/*
+  Dark Mode Styles
+  -----------------------------------
+  1. Base Dark Mode Colors
+  2. Dark Mode Variable Overrides
+*/
+
+/* 1. Base Dark Mode Colors */
+body.dark-mode {
+    background-color: #181818;
+    color: #e0e0e0;
+}
+
+.header.dark-mode {
+    background-color: #181818;
+}
+
+.dark-mode-dropdown select {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #222;
+}
+
+body.dark-mode .dark-mode-dropdown select {
+    background: #333;
+    color: #e0e0e0;
+    border: 1px solid #444;
+}
+
+/* 2. Dark Mode Variable Overrides */
+body.dark-mode {
+    /* Typography & Base Colors */
+    --heading-color: #e0e0e0;
+    --paragraph-color: #e6e8e9;
+    --primary-white: #181818; /* Inverted for dark mode */
+    --primary-black: #ffffff; /* Inverted for dark mode */
+    --body-background: #181818;
+
+    /* Buttons & Links */
+    --primary-btn-text-color: #111111;
+    --primary-btn-background: #e0e0e0;
+    --site-btn-text-color: #111111;
+    --site-btn-background: #f0f0f0;
+    --link-hover-color: #fefefe;
+    --movie-details-link-color: #42a5f5;
+    --movie-details-link-hover-color: #64b5f6;
+
+    /* Header & Navigation */
+    --header-top-background: #1a1a1a;
+    --header-menu-link-color: #e0e0e0;
+    --header-dropdown-background: #333333;
+    --header-dropdown-shadow: rgba(255, 255, 255, 0.05);
+    --header-nav-icon-text-color: #e0e0e0;
+
+    /* Footer */
+    --footer-background: #1a1a1a;
+    --footer-newsletter-input-color: #e0e0e0;
+    --footer-newsletter-input-border: #555555;
+
+    /* Components & Sections */
+    --section-title-h2-color: #e0e0e0;
+    --all-movie-list-item-background: #2a2a2a;
+    --about-us-heading-color: #d0d0d0;
+    --patron-desc-background: #252525;
+    --patron-desc-border-color: #444444;
+    --patron-desc-heading-color: #e0e0e0;
+    --patron-desc-text-color: #b7b7b7;
+    --breadcrumb-background: #222222;
+    --breadcrumb-text-color: #e0e0e0;
+    --contact-section-p-color: #a0a0a0;
+    --movie-table-header-background: #333333;
+    --movie-table-border: #444444;
+    --movie-table-even-row-background: #2a2a2a;
+    --movie-table-last-border: #555555;
+    --time-link-border: #555555;
+    --time-link-text: #e0e0e0;
+    --table-box-shadow: rgba(255, 255, 255, 0.1);
+
+    /* Feedback & Forms */
+    --form-control-focus-border: #e0e0e0;
+    --form-label-color: #e0e0e0;
+    --form-submitting-text-color: #e0e0e0;
+    --comments-details-text-color: #b0b0b0;
+    --comment-box-background: #2a2a2a;
+    --comment-box-border: #444444;
+    --commenter-pic-border: #333333;
+
+    /* Seat Booking */
+    --seat-container-border: #444444;
+
+    /* Mobile / Offcanvas Menu */
+    --offcanvas-menu-border: #333333;
+    --offcanvas-text-color: #e0e0e0;
+
+    --theme-border-color: #444444;
+    --theme-primary-blue: #46b2ff;
+}
+
+
+
+/* Text inside movie cards */
+body.dark-mode .movie-card h5,
+body.dark-mode .movie-card h6,
+body.dark-mode .movie-card p {
+    color: #e0e0e0;
+}
+
+/* Buttons */
+body.dark-mode .movie-card .btn,
+body.dark-mode .btn-primary {
+    background-color: #3498db !important;
+    color: #ffffff !important;
+    border-color: #555 !important;
+}
+
+/* Banner text */
+body.dark-mode .banner-content h1,
+body.dark-mode .banner-content h2,
+body.dark-mode .banner-content p {
+    color: #e0e0e0;
+}
+
+/* Slider arrows */
+body.dark-mode .slider-btn {
+    background-color: #444;
+    color: #e0e0e0;
+}
+
+/* Movie slider wrapper background if needed */
+body.dark-mode .movie-slider-wrapper,
+body.dark-mode .upcoming-slider-wrapper {
+    background-color: #181818;
+}
+
+
+
+body.dark-mode .container h2 {
+    color: #f5f0f0;
+}
+
+body.dark-mode b{
+    color: #f5f0f0;
+}
+
+body.dark-mode .movie-card{
+    background: #252d43
+}
+
+
+body.dark-mode .filter-section {
+    background-color: #161923;
+    border-bottom: 1px solid var(--theme-border-color);
+}
+
+body.dark-mode p{
+    color: #bdedf8 !important; 
+}
+
+
+body.dark-mode .contact-form {
+    background: #252d43;
+    box-shadow: var(--theme-card-shadow);
+}
+
+body.dark-mode .form-label {
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+body.dark-mode .contact-info-card {
+    background-color: #252d43;
+    border: 1px solid #252d43;
+}
+
+body.dark-mode .contact-info-card h5 {
+    color: #ffffff;
+}
+
+body.dark-mode .contact-info-card p, body.dark-mode .contact-info-card p a {
+    color: #bdedf8 !important;
+    text-decoration: none;
+}
+
+body.dark-mode .features-section {
+    background-color: #181818 !important;
+}
+
+body.dark-mode .feedback-section {
+    background-color: #181818 !important;
+
+}
+
+body.dark-mode .feature-card .card-content {
+    background-color: #252d43;
+
+}
+
+body.dark-mode .feedback-card {
+    background-color: #252d43;
+
+}
+
+body.dark-mode .feedback-card .feedback-header h5 {
+    color: #3498db;
+}
+
+body.dark-mode .feature-card .card-content h4 {
+    color: #ffffff !important;
+    text-transform: uppercase;
+}
+
+body.dark-mode .feedback-container {
+    background-color: #252d43;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+/* Dark mode input, textarea, select */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: #252d43;       /* dark background */
+    color: #ffffff;                  /* typed text color */
+    border: 1px solid var(--theme-border-color);
+    border-radius: 8px;
+    padding: 12px;
+    -webkit-text-fill-color: #ffffff; /* fixes Chrome/Safari focus text color */
+    caret-color: #ffffff;             /* cursor visible */
+    appearance: none;                 /* remove default OS styling */
+}
+
+/* Placeholder text */
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #b0b0b0;
+    opacity: 1;
+}
+
+/* Focus state */
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+    outline: none;
+    border-color: #e0e0e0;
+    box-shadow: 0 0 0 2px rgba(224, 224, 224, 0.2);
+    background-color: #252d43;       /* keep background dark even on focus */
+    -webkit-text-fill-color: #ffffff;
+}
+
+/*to get rid of the break in dark mode*/
+body.dark-mode .contact-form h2 {
+    margin-top: 0;
+}
+
+body.dark-mode .tiem-link h4 {
+    color: var(--theme-text-dark);
+    border-left: 4px solid var(--theme-primary-blue);
+    color: #ffffff;
+}
+
+
+
+/*ALL MOVIE Date time drop down and calender*/
+
+/* Dark mode for bootstrap form-control (inputs/selects) */
+body.dark-mode .form-control {
+    background-color: #252d43 !important; /* dark background */
+    color: #ffffff !important;           /* text color */
+}
+
+/* Placeholder color */
+body.dark-mode .form-control::placeholder {
+    color: #b0b0b0 !important;
+}
+
+/* Focus state */
+body.dark-mode .form-control:focus {
+    background-color: #252d43 !important;
+    color: #ffffff !important;
+    border-color: #e0e0e0 !important;
+    box-shadow: 0 0 0 2px rgba(96, 96, 96, 0.2) !important;
+}
+
+/* If using a custom select (like nice-select) */
+body.dark-mode .nice-select {
+    background-color: #252d43 !important;
+    color: #ffffff !important;
+    border: 1px solid #444444 !important;
+}
+
+body.dark-mode .nice-select.open .option {
+    background-color: #252d43 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .nice-select .option:hover,
+body.dark-mode .nice-select .option.selected {
+    background-color: #3498db !important;
+    color: #ffffff !important;
+}
+
+/* Dark mode date picker */
+body.dark-mode input[type="date"] {
+    background-color: #252d43 !important;
+    color: #ffffff !important;
+    border: 1px solid #444 !important;
+    -webkit-text-fill-color: #ffffff !important; /* fixes Chrome/Safari */
+    caret-color: #ffffff !important;
+}
+
+
+
+
+
+/*pymernt page*/
+
+body.dark-mode .page-title {
+    color: #ffffff;
+}
+
+/*Bookings page*/
+body.dark-mode .page-banner {
+    background-color: #252d43;
+    border-bottom: #139ff5;
+}
+
+body.dark-mode .page-banner h1 {
+    color: #ffffff;
+}
+
+body.dark-mode .booking-details {
+    background-color: #252d43;
+}
+body.dark-mode .booking-details h5 {
+    color: white;
+    background-color: #252d43;
+}
+
+body.dark-mode .details-list .label {
+    color: #46b2ff;
+}
+
+
+body.dark-mode .details-list .value {
+    font-weight: 700;
+    color: #d7eeff;
+}
+
+
+body.dark-mode .booking-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #46b2ff;
+}

@@ -1,0 +1,93 @@
+
+:root {
+    --theme-primary-blue: #3498db;
+    --theme-primary-blue-darker: #2980b9;
+    --theme-text-dark: #34495E;
+    --theme-light-gray-bg: #f8f9fa;
+    --theme-card-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    --theme-focus-shadow: rgba(52, 152, 219, 0.25);
+}
+
+/* --- Base Body Style --- */
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    /* Use !important to force the background color override */
+    background-color: var(--theme-light-gray-bg) !important;
+}
+
+/* --- Container and Card Styling --- */
+.parent-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.login-card {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--theme-card-shadow);
+    width: 100%;
+    max-width: 420px;
+}
+
+/* --- Form Element Overrides --- */
+.form-label {
+    color: var(--theme-text-dark);
+    font-weight: 500;
+}
+
+.form-control {
+    border-radius: 6px;
+    padding: 11px 15px;
+}
+
+.form-control:focus {
+    border-color: var(--theme-primary-blue);
+    box-shadow: 0 0 0 0.25rem var(--theme-focus-shadow);
+}
+
+/* ---
+    BUTTON OVERRIDE (Using the Specific ID '#login')
+--- */
+#login.btn-primary {
+    background-color: var(--theme-primary-blue);
+    border-color: var(--theme-primary-blue);
+    padding: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#login.btn-primary:hover {
+    background-color: var(--theme-primary-blue-darker);
+    border-color: var(--theme-primary-blue-darker);
+}
+
+
+/* --- Links and Helper Text --- */
+.login-card a {
+    color: var(--theme-primary-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+.login-card a:hover {
+    text-decoration: underline;
+}
+
+#nameerror, #passerror, #msg {
+    min-height: 1.25rem;
+    font-size: 0.875em;
+    padding-top: 0.25rem;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 2rem 1.5rem;
+    }
+}

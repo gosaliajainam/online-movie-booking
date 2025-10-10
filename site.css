@@ -1,101 +1,102 @@
-body
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap');
 
-{
-color: #464646;
-font-weight: bold;
-font-family: 'Montserrat', sans-serif;
-font-size: 16px;
-
+:root {
+  --theme-primary-blue: #3498db;
+  --theme-primary-blue-darker: #2980b9;
+  --theme-text-dark: #34495E;
+  --theme-light-gray-bg: #f8f9fa;
+  --theme-card-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  --theme-focus-shadow: rgba(52, 152, 219, 0.25);
+  --theme-error-red: #e74c3c;
+  --theme-border-color: #ccc;
 }
 
-.parent-container
-{
-width: 50%
-height: 50%;
-/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#8386db+1,5057d8+27,383de0+51,383de0+51,383ee2+70,161ae5+100 */
-/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#8386db+1,5057d8+44,383de0+65,383ee2+81,383ee2+81,161ae5+100 */
-background: url(imagyyy.jpg); /* Old browsers */
-
-opacity: 0.9;
+/* --- Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.loginholder
-{
-padding: 20px 5px 25px 5px;
-background-color: #fff;
-display: inline-block;
+body {
+  font-family: 'Nunito Sans', sans-serif !important;
+  background-color: var(--theme-light-gray-bg) !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--theme-text-dark);
 }
 
-.inputbox
-{
-border: 1px solid #464646;
-padding: 5px;
-width: 300px;
-color: #464646;
-background-color: #fff;
-border-radius: 5px;
-transition: all 0.5s;
-font-weight: normal;
+/* --- Container --- */
+.parent-container {
+  max-width: 500px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: var(--theme-card-shadow);
+  padding: 30px 40px;
+  text-align: center;
 }
 
-.inputbox:focus
-{
-border: 1px solid blue;
-padding: 5px;
-background-color: white;
-color: blue;
-font-weight: bold;
+/* --- Logo --- */
+.parent-container img {
+  width: 180px;
+  margin-bottom: 25px;
 }
 
-h2
-{
-padding: 0px;
-margin: 0px;
+/* --- Form Inputs --- */
+.inputbox {
+  width: 100%;
+  height: 45px;
+  border: 1px solid var(--theme-border-color);
+  border-radius: 6px;
+  padding: 0 15px;
+  font-size: 16px;
+  transition: all 0.2s ease;
 }
 
-.btn-normal
-{
-width: 145px;
-padding: 5px 35px;
-color: #fff;
-transition: all 0.5s;
-border-radius: 5px;
-border: 2px solid blue;
-background-color: blue;
-font-weight: bold;
-cursor: pointer;
+.inputbox:focus {
+  border-color: var(--theme-primary-blue);
+  box-shadow: 0 0 0 0.2rem var(--theme-focus-shadow);
+  outline: none;
 }
 
-.btn-normal:hover, .btn-normal:focus
-{
-color: blue;
-border: 2px solid blue;
-background-color: white;
-text-decoration: none;
+/* --- Button --- */
+.btn-primary {
+  width: 100%;
+  border-radius: 6px;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--theme-primary-blue);
+  padding: 12px 15px;
+  transition: background-color 0.2s ease;
 }
 
-.forgetpassword
-{
-font-weight: bold;
-color: blue;
+.btn-primary:hover {
+  background: var(--theme-primary-blue-darker);
 }
 
-.forgetpassword:hover, .forgetpassword:focus
-{
-color: black;
+/* --- Links --- */
+.forgetpassword {
+  display: inline-block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: var(--theme-primary-blue);
+  text-decoration: none;
 }
 
-.btn-normal-logo
-{
-background-color: white;
-border: 1px solid #464646;
-color: #464646;
-font-weight: bold;
-border-radius: 5px;
+.forgetpassword:hover {
+  color: var(--theme-text-dark);
 }
 
-.btn-normal-logo:focus, .btn-normal-logo:hover
-{
-border: 1px solid blue;
-color: blue;
+/* --- Responsive --- */
+@media (max-width: 576px) {
+  .parent-container {
+    padding: 20px;
+  }
 }

@@ -1,0 +1,128 @@
+/* css/footer.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display.swap');
+
+:root {
+    --theme-primary-blue: #3498db;
+    --footer-bg: #1a1a1a;
+    --footer-text: #a0a0a0;
+    --footer-heading: #ffffff;
+    --footer-border: #333;
+}
+
+.site-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 70px 0 0;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+/* Footer Widgets (Columns) */
+.footer-widget {
+    margin-bottom: 40px;
+}
+
+.footer-widget h5 {
+    color: var(--footer-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+/* About Widget */
+.footer-about .footer-logo img {
+    max-height: 40px;
+    margin-bottom: 20px;
+}
+
+.footer-about p {
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #333;
+    color: var(--footer-heading);
+    font-size: 16px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.social-links a:hover {
+    background-color: var(--theme-primary-blue);
+    transform: translateY(-3px);
+}
+
+/* Link-based Widgets */
+.footer-widget ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-widget ul li {
+    margin-bottom: 12px;
+}
+.footer-widget ul li a {
+    color: var(--footer-text);
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+.footer-widget ul li a:hover {
+    color: var(--theme-primary-blue);
+    padding-left: 5px;
+}
+
+/* Newsletter Widget */
+.newsletter-form {
+    display: flex;
+    margin-top: 10px;
+}
+.newsletter-form input {
+    flex-grow: 1;
+    background-color: #333;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+}
+.newsletter-form button {
+    background-color: var(--theme-primary-blue);
+    border: none;
+    color: #fff;
+    padding: 0 20px;
+    border-radius: 0 8px 8px 0;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.newsletter-form button:hover {
+    background-color: #2980b9;
+}
+
+/* Footer Bottom (Copyright) */
+.footer-bottom {
+    border-top: 1px solid var(--footer-border);
+    padding: 15px 0;
+    margin-top: 12px;
+    text-align: center;
+}
+.footer-bottom p {
+    margin: 0;
+    font-size: 14px;
+    color: #dddddd;
+}
+
+.footer-widget p{
+    color: #dddddd;
+}

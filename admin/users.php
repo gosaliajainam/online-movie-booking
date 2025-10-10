@@ -6,7 +6,7 @@
     <meta name="description" content="">
     <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
     <meta name="generator" content="Jekyll v3.8.5">
-    <title>Manageuser Page</title>
+    <title>Manage User Page</title>
 
 
 <?php session_start();
@@ -26,7 +26,7 @@ if (!isset($_SESSION['admin'])) {
       		<h2>Users</h2>
       	</div>
       	<div class="col-2">
-      		<a href="#" data-toggle="modal" data-target="#add_users_modal" class="btn btn-primary btn-sm">Users detail</a>
+      		<a href="#" data-bs-toggle="modal" data-bs-target="#add_users_modal" class="btn btn-primary btn-sm">Add User</a>
       	</div>
       </div>
       
@@ -36,11 +36,11 @@ if (!isset($_SESSION['admin'])) {
             <tr>
               <th>id</th>
               <th>Name</th>
-              <th>email</th>
-              <th>mobile</th>
-              <th>city</th>
-              <th>password</th>
-              <th>image</th>
+              <th>Email</th>
+              <th>Phone Number</th>
+              <th>City</th>
+              <th>Password</th>
+              <th>Profile Picture</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -60,16 +60,16 @@ if (mysqli_num_rows($result) > 0) {
               <td><?php echo $row['city'];?></td>
               <td><?php echo $row['password'];?></td>
               <td><img src="image/<?php echo $row['image']; ?>" alt="" class="resize"></td>
-              <td><button data-toggle="modal" type="button" data-target="#edit_users_modal<?php echo $id;?>" class="btn btn-primary btn-sm">Edit Movie</button>
-              <button data-toggle="modal" type="button" data-target="#delete_users_modal<?php echo $id;?>" class="btn btn-danger btn-sm">Delete Movie</button></td></td>
+              <td><button data-bs-toggle="modal" type="button" data-bs-target="#edit_users_modal<?php echo $id;?>" class="btn btn-primary btn-sm">Edit User</button>
+              <button data-bs-toggle="modal" type="button" data-bs-target="#delete_users_modal<?php echo $id;?>" class="btn btn-danger btn-sm">Delete User</button></td></td>
             </tr>
 
  <div class="modal fade" id="delete_users_modal<?php echo $row['id'];?>" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Delete Movie</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title" id="exampleModalLabel">Delete User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -89,8 +89,8 @@ if (mysqli_num_rows($result) > 0) {
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Edit users</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title" id="exampleModalLabel">Edit Users</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -139,7 +139,7 @@ if (mysqli_num_rows($result) > 0) {
             </div>
             <div class="col-12">
             
-              <input type="submit" name="updateusers" id="updateusers" value="update" class="btn btn-primary">
+              <input type="submit" name="updateusers" id="updateusers" value="Update" class="btn btn-primary">
             </div>
           </div>
           
@@ -169,7 +169,7 @@ if (mysqli_num_rows($result) > 0) {
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Enter Details</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -216,7 +216,7 @@ if (mysqli_num_rows($result) > 0) {
             </div>
             <input type="hidden" name="add_product" value="1">
               <div class="col-12">
-              <input type="submit" name="add_user" class="btn btn-primary add-product" value="Add Product">
+              <input type="submit" name="add_user" class="btn btn-primary add-product" value="Add User">
             </div>
           </div>
           

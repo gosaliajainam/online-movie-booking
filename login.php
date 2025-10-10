@@ -1,25 +1,37 @@
 <?php
 include "Database.php";
 session_start();
-if($_POST['username'] == '' || $_POST['password'] == ''){
-  foreach ($_POST as $key => $value) {
-      echo "<li>Please Enter ".$key.".</li>";
-  }
-  exit();
-}
-$uname = mysqli_real_escape_string($conn,$_POST['username']);
-$password = mysqli_real_escape_string($conn,$_POST['password']);
 
-$sql_query = "SELECT count(*) as cntUser FROM user WHERE username='".$uname."' and password='".$password."'";
-$result = mysqli_query($conn,$sql_query);
-$row = mysqli_fetch_array($result);
-$count = $row['cntUser'];
-if($row){
-     if($count > 0){
-        $_SESSION['uname'] = $uname;
-        echo 1;
+if (empty($_POST['username']) || empty($_POST['password'])) {
+    foreach ($_POST as $key => $value) {
+        echo "<li>Please Enter " . htmlspecialchars($key) . ".</li>";
     }
-}else{
-    echo "<li>Invlid Username or password.</li>";
     exit();
 }
+
+$input = mysqli_real_escape_string($conn, $_POST['username']); // username or email
+$password = mysqli_real_escape_string($conn, $_POST['password']);
+
+// Prepare query to allow either username or email
+$stmt = $conn->prepare("SELECT password, username FROM user WHERE username=? OR email=? LIMIT 1");
+$stmt->bind_param("ss", $input, $input);
+$stmt->execute();
+$stmt->store_result();
+
+if ($stmt->num_rows === 0) {
+    echo "<li>Invalid Username or password.</li>";
+    exit();
+}
+
+$stmt->bind_result($hashedPasswordFromDB, $usernameFromDB);
+$stmt->fetch();
+
+if (password_verify($password, $hashedPasswordFromDB)) {
+    $_SESSION['uname'] = $usernameFromDB; // store username in session
+    echo 1; 
+} else {
+    echo "<li>Invalid Username or password.</li>";
+    exit();
+}
+
+$stmt->close();

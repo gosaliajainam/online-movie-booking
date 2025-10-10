@@ -229,7 +229,7 @@ if (isset($_POST['deletefeedback']))
  	$email= mysqli_real_escape_string($conn,$_POST['email']);
  	$mobile= mysqli_real_escape_string($conn,$_POST['mobile']);
  	$city= mysqli_real_escape_string($conn,$_POST['city']);
- 	$password= mysqli_real_escape_string($conn,$_POST['password']);
+	$password = password_hash($_POST['password'], PASSWORD_DEFAULT);
  	$filename=$_FILES['img']['name'];
 
 $location='image/'.$filename;
@@ -270,7 +270,7 @@ if (isset($_POST['updateusers']))
  	$edit_email= mysqli_real_escape_string($conn,$_POST['edit_email']);	
 	$edit_mobile= mysqli_real_escape_string($conn,$_POST['edit_mobile']);
 	$edit_city= mysqli_real_escape_string($conn,$_POST['edit_city']);
-	$edit_password= mysqli_real_escape_string($conn,$_POST['edit_password']);
+	$edit_password = password_hash($_POST['edit_password'], PASSWORD_DEFAULT);
 	$edit_old_image= mysqli_real_escape_string($conn,$_POST['old_image']);
 	$edit_filename=$_FILES['edit_img']['name'];
 
@@ -300,7 +300,12 @@ echo $response;
 
 
 
-		$update_record=mysqli_query($conn, "UPDATE `user` SET `username` = '$edit_Username', `email` = '$edit_email', `mobile` = '$edit_mobile', `city` = '$edit_city',`password` = '$edit_password', `image` = '$image' WHERE `id` = '$e_id'"); 
+		$update_record=mysqli_query($conn, "UPDATE `user` 
+    		SET `username` = '$edit_Username', `email` = '$edit_email', 
+        	`mobile` = '$edit_mobile', `city` = '$edit_city',
+        	`password` = '$edit_password', `image` = '$image' 
+    		WHERE `id` = '$e_id'"
+		); 
 
 	if(!$update_record){
 	 	echo "unsuccesfull";

@@ -1,0 +1,38 @@
+/* Whole breadcrumb container */
+.breadcrumb {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Every breadcrumb step */
+.breadcrumb-item,
+.breadcrumb-item a {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* Hover links */
+.breadcrumb-item a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Divider › between items */
+.breadcrumb-item + .breadcrumb-item::before {
+    content: "›";
+    color: #999;
+    margin: 0 8px;
+    font-weight: 600;
+}
+
+/* Active (current page) */
+.breadcrumb-item.active {
+    color: #333;
+    font-weight: 600;
+}

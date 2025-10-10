@@ -1,7 +1,14 @@
-		<script src="./jquery.min.js"></script>
-	<script src="./js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-	<script src="./feather.min.js"></script>
-	<script src="./Chart.min.js"></script>
-	<script src="./js/dashboard.js"></script>
- </body>
+<script src="./jquery.min.js"></script>
+<!-- Use Bootstrap Bundle (includes Popper.js) for modals, dropdowns, etc.) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./feather.min.js"></script>
+<script src="./Chart.min.js"></script>
+<script src="./js/dashboard.js"></script>
+
+
+
+
+
+
+</body>
 </html>

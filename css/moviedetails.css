@@ -1,0 +1,313 @@
+/* css/moviedetails.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;700;900&display=swap');
+
+:root {
+    --theme-primary-blue: #3498db;
+    --theme-primary-blue-darker: #2980b9;
+    --theme-text-dark: #34495E;
+    --theme-light-gray-bg: #f8f9fa;
+    --theme-card-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    --theme-focus-shadow: rgba(52, 152, 219, 0.25);
+    --theme-error-red: #e74c3c;
+    --theme-border-color: #ccc;
+    --theme-dark-bg: #0c112a;
+    --theme-light-text: #ffffff;
+}
+
+body {
+    /* --- FONT CHANGE IS HERE --- */
+    font-family: "Nunito Sans", sans-serif; 
+}
+
+#aboutUs {
+    padding: 0;
+}
+
+/* Banner Section */
+.movie-banner {
+    position: relative;
+    color: var(--theme-light-text);
+    padding: 280px 0 180px; 
+    overflow: hidden;
+    background-size: cover;
+    background-position: center center;
+    margin-top: 0px; 
+}
+
+.movie-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.movie-banner .container {
+    position: relative;
+    z-index: 2;
+}
+
+.movie-banner .now-showing-badge {
+    background-color: var(--theme-primary-blue);
+    padding: 5px 15px;
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: 700;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.movie-banner h1 {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    max-width: 600px;
+    color: var(--theme-light-text);
+}
+
+.movie-meta-data {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.movie-meta-data span {
+    margin-right: 30px;
+}
+
+.movie-meta-data .imdb-rating {
+    display: flex;
+    align-items: center;
+}
+
+.movie-meta-data .imdb-rating .stars {
+    color: #f5c518;
+    margin-left: 8px;
+}
+
+.movie-banner-actions .btn-trailer {
+    background-color: transparent;
+    border: 2px solid var(--theme-light-text);
+    color: var(--theme-light-text);
+    padding: 10px 25px;
+    font-weight: 700;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.movie-banner-actions .btn-trailer:hover {
+    background-color: var(--theme-light-text);
+    color: var(--theme-dark-bg);
+}
+
+.movie-banner-actions .btn-trailer i {
+    margin-right: 10px;
+}
+
+/* Main Details Section */
+.movie-details-section {
+    padding: 60px 0;
+}
+
+.story-line h2,
+.cast-team h2 {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--theme-text-dark);
+    margin-bottom: 20px;
+    border-left: 4px solid var(--theme-primary-blue);
+    padding-left: 15px;
+}
+
+.story-line p {
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.genres {
+    margin-bottom: 30px;
+}
+
+.cast-team {
+    margin-top: 0px; 
+}
+
+.cast-team .team-title {
+    margin-top: 40px;
+}
+
+.cast-member,
+.team-member {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.cast-member .actor,
+.team-member .role {
+    font-weight: 700;
+}
+
+/* Booking Form */
+.tiem-link h4 {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--theme-text-dark);
+    margin-bottom: 20px;
+    border-left: 4px solid var(--theme-primary-blue);
+    padding-left: 15px;
+}
+
+.tiem-link label {
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.tiem-link .btn-primary {
+    background-color: var(--theme-primary-blue);
+    border-color: var(--theme-primary-blue);
+    font-weight: 700;
+    padding: 10px 25px;
+    margin-top: 15px;
+}
+
+.tiem-link .btn-primary:hover {
+    background-color: var(--theme-primary-blue-darker);
+    border-color: var(--theme-primary-blue-darker);
+}
+
+.screening-finished-message {
+    color: var(--theme-error-red);
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.buy-tickets-main {
+    background-color: var(--theme-primary-blue);
+    border-color: var(--theme-primary-blue);
+    color: var(--theme-light-text);
+    padding: 12px 30px;
+    font-weight: 700;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+.buy-tickets-main:hover {
+    background-color: var(--theme-primary-blue-darker);
+    color: var(--theme-light-text);
+}
+
+/* css/moviedetails.css */
+
+/* ... (all your existing CSS from before) ... */
+
+
+/* ============================================= */
+/* BANNER STYLES - MODIFIED FOR TRANSITION       */
+/* ============================================= */
+.movie-banner {
+    position: relative;
+    color: var(--theme-light-text);
+    padding: 300px 0 120px;
+    overflow: hidden;
+    /* These styles apply to the initial poster image */
+    background-size: cover;
+    background-position: center center;
+}
+
+/* Dark overlay to sit on top of poster AND video */
+.dark-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.06);
+    z-index: 1;
+}
+
+/* The video player starts invisible */
+#youtube-background-player {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100vh;
+    min-width: 177.77vh;
+    transform: translate(-50%, -50%);
+    z-index: 0; /* Sits behind the overlay */
+    pointer-events: none;
+    opacity: 0; /* Starts completely transparent */
+    transition: opacity 2s ease-in-out; /* Smooth 2-second fade effect */
+}
+
+/* This class is added by JavaScript after 30 seconds */
+.movie-banner.video-active #youtube-background-player {
+    opacity: 1; /* Fades the video in */
+}
+
+/* Content (title, buttons) must sit on top of everything */
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Style for the new "Coming Soon" badge (Final Fix) */
+.banner-content .coming-soon-badge {
+    background-color: #6c757d !important;
+    padding: 5px 15px;
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: 700;
+    border-radius: 3px;
+    font-size: 14px;
+    /* This line now forces the text color to be light, overriding the generic 'p' tag style */
+    color: var(--theme-light-text) !important; 
+}
+/* ============================================= */
+/* END OF BANNER STYLES                          */
+/* ============================================= */
+
+
+/* ------------------------- */
+/* Responsive Styles (Mobile)*/
+/* ------------------------- */
+@media (max-width: 767.98px) {
+    .movie-banner {
+        padding: 120px 0 60px;
+        text-align: center;
+    }
+    
+    .movie-banner h1 {
+        font-size: 32px;
+    }
+
+    .movie-meta-data {
+        flex-direction: column; 
+        align-items: center;
+    }
+    
+    .movie-meta-data span {
+        margin-right: 0;
+        margin-bottom: 15px; 
+    }
+
+    .movie-details-section {
+        padding: 40px 15px; 
+    }
+
+    .story-line h2,
+    .cast-team h2,
+    .tiem-link h4 {
+        font-size: 24px;
+    }
+
+    .cast-team {
+        margin-top: 50px; 
+    }
+}

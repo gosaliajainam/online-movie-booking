@@ -1,0 +1,276 @@
+/* css/header.css (FINAL - Styles the original, functional HTML) */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display.swap');
+
+:root {
+    --theme-primary-blue: #3498db;
+    --theme-text-dark: #34495E;
+    --theme-border-color: #e9ecef;
+    --theme-light-gray-hover: #f1f1f1;
+}
+
+/* --- Main Header Structure --- */
+/* --- Main Header Structure --- */
+.header {
+    background-color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    /* CORRECTED: Now includes backdrop-filter for a smooth blur transition */
+    transition: top 0.4s ease-in-out, 
+                box-shadow 0.3s ease, 
+                background-color 0.3s ease, 
+                backdrop-filter 0.3s ease;
+}
+
+.header.header-hidden {
+    top: -85px; /* Adjust this value if your header height changes */
+}
+
+/* This wrapper aligns the nav and actions on the right */
+.header__nav-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+}
+
+.header__logo { padding: 12px 0; }
+.header__logo img { max-height: 40px; }
+
+/* --- Desktop Navigation --- */
+.header__menu { padding: 12px 0 12px; margin-right: 30px; }
+.header__menu ul li { list-style: none; display: inline-block; margin-right: 35px; position: relative; }
+.header__menu ul li:last-child { margin-right: 0; }
+.header__menu ul li a { font-size: 16px; font-family: "Nunito Sans", sans-serif; color: var(--theme-text-dark); font-weight: 700; display: block; padding: 5px 0; position: relative; text-decoration: none; }
+.header__menu ul li a::after { content: ""; position: absolute; left: 0; bottom: -5px; width: 100%; height: 3px; background: var(--theme-primary-blue); transform: scaleX(0); transition: transform 0.3s ease-out; }
+.header__menu ul li a:hover,
+.header__menu ul li.active a { color: var(--theme-primary-blue); }
+.header__menu ul li.active a::after { transform: scaleX(1); }
+
+/* --- Header Right Side Actions --- */
+.header__right { display: flex; align-items: center; gap: 20px; }
+
+/* Dark Mode Toggle */
+#darkModeToggle { background-color: var(--theme-light-gray-hover); border: 1px solid var(--theme-border-color); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--theme-text-dark); font-size: 18px; transition: all 0.3s; overflow: hidden; }
+#darkModeToggle:hover { background-color: #e9ecef; transform: rotate(15deg); }
+#darkModeToggle .fa-sun { display: none; }
+
+/* User Menu & Logged Out Links */
+.user-menu { position: relative; }
+.user-menu-trigger { display: flex; align-items: center; gap: 10px; cursor: pointer; background: transparent; border: none; padding: 5px; border-radius: 50px; transition: background-color 0.3s; }
+.user-menu:hover .user-menu-trigger { background-color:#6a6a6a8f; }
+.user-menu .avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.user-menu .username { font-weight: 700; color: var(--theme-text-dark); display: block; }
+.user-dropdown { position: absolute; top: 110%; right: 0; background: #fff; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.1); list-style: none; padding: 8px 0; margin: 0; width: 180px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+.user-menu:hover .user-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.user-dropdown a { display: block; padding: 10px 20px; color: var(--theme-text-dark); text-decoration: none; font-size: 15px; }
+.user-dropdown a:hover { background-color: var(--theme-light-gray-hover); }
+.logged-out-links a { font-size: 15px; font-weight: 600; color: var(--theme-text-dark); text-decoration: none; padding: 8px 16px; border-radius: 6px; transition: all 0.3s ease; }
+.logged-out-links a:hover { background-color: var(--theme-light-gray-hover); }
+.logged-out-links a.btn-primary { background-color: var(--theme-primary-blue); color: #fff; }
+.logged-out-links a.btn-primary:hover { background-color: #2980b9; color: #fff; }
+
+/* --- Mobile / Offcanvas Styles --- */
+.canvas__open { display: none; font-size: 24px; color: var(--theme-text-dark); height: 40px; width: 40px; line-height: 40px; text-align: center; cursor: pointer; position: absolute; right: 15px; top: 20px; }
+@media (max-width: 991px) {
+    .header__nav-wrapper { display: none; }
+    .canvas__open { display: block !important; } /* Ensure it shows */
+}
+@media (max-width: 767px) {
+    .user-menu .username { display: none; } /* Hide username text on very small screens */
+}
+
+
+/* ============================================= */
+/* DARK MODE STYLES FOR HEADER                   */
+/* ============================================= */
+body.dark-mode .header__menu ul li a,
+body.dark-mode .user-menu .username,
+body.dark-mode .logged-out-links a,
+body.dark-mode .canvas__open { color: #e0e0e0; }
+body.dark-mode .user-menu:hover .user-menu-trigger,
+body.dark-mode .logged-out-links a:hover { background-color: #252525; }
+body.dark-mode .user-dropdown { background-color: #2a2a2a; box-shadow: 0 5px 25px rgba(0,0,0,0.4); }
+body.dark-mode .user-dropdown a { color: #e0e0e0; }
+body.dark-mode .user-dropdown a:hover { background-color: #333; }
+body.dark-mode #darkModeToggle { background-color: #333; border-color: #444; color: #e0e0e0; }
+body.dark-mode #darkModeToggle:hover { background-color: #444; }
+body.dark-mode #darkModeToggle .fa-sun { display: inline-block; }
+body.dark-mode #darkModeToggle .fa-moon { display: none; }
+
+/* ====================================================== */
+/* TRANSPARENT HEADER FOR MOVIE DETAILS PAGE              */
+/* ====================================================== */
+/* Initial Transparent State */
+.movie-details-page .header {
+    background-color: transparent;
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.2); */
+    position: absolute;
+    width: 100%;
+}
+
+/* Text & Icon Colors for Transparent State */
+.movie-details-page .header .header__menu ul li a,
+.movie-details-page .header .user-menu .username,
+.movie-details-page .header .logged-out-links a,
+.movie-details-page .header .canvas__open,
+.movie-details-page .header #darkModeToggle {
+    color: #ffffff;
+}
+
+/* Button Borders for Transparent State */
+.movie-details-page .header #darkModeToggle {
+    border-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Scrolled State (When user scrolls down) --- */
+
+/* This rule applies to BOTH light and dark mode when scrolled */
+.movie-details-page .header.scrolled,
+.movie-details-page .header.header-hidden {
+    position: sticky; /* Revert to sticky to lock to top */
+}
+
+/* Light Mode Scrolled State */
+.movie-details-page .header.scrolled {
+    background-color: #fff;
+    /* border-bottom-color: var(--theme-border-color); */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+.movie-details-page .header.scrolled .header__menu ul li a,
+.movie-details-page .header.scrolled .user-menu .username,
+.movie-details-page .header.scrolled .logged-out-links a,
+.movie-details-page .header.scrolled .canvas__open {
+    color: var(--theme-text-dark);
+}
+.movie-details-page .header.scrolled #darkModeToggle {
+    color: var(--theme-text-dark);
+    border-color: var(--theme-border-color);
+    background-color: var(--theme-light-gray-hover);
+}
+.movie-details-page .header .header__logo{
+    display: none;
+}
+
+/* Dark Mode Scrolled State (This is the crucial fix) */
+/* ============================================= */
+/* DARK MODE STYLES FOR HEADER (CORRECTED)       */
+/* ============================================= */
+
+/* This rule now specifically EXCLUDES the transparent header on the movie details page */
+body.dark-mode .header:not(.movie-details-page .header) {
+    background-color: #1a1a1a00;
+    border-bottom-color: #33333300;
+}
+
+/* These text color rules are fine and apply everywhere in dark mode */
+body.dark-mode .header__menu ul li a,
+body.dark-mode .user-menu .username,
+body.dark-mode .logged-out-links a,
+body.dark-mode .canvas__open {
+    color: #e0e0e0;
+}
+
+/* The rest of your dark mode styles for dropdowns, buttons, etc. are correct */
+body.dark-mode .user-menu:hover .user-menu-trigger,
+body.dark-mode .logged-out-links a:hover {
+    background-color: #252525;
+}
+body.dark-mode .user-dropdown {
+    background-color: #2a2a2a;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+}
+body.dark-mode .user-dropdown a {
+    color: #e0e0e0;
+}
+body.dark-mode .user-dropdown a:hover {
+    background-color: #333;
+}
+body.dark-mode #darkModeToggle {
+    background-color: #333;
+    border-color: #444;
+    color: #e0e0e0;
+}
+body.dark-mode #darkModeToggle:hover {
+    background-color: #444;
+}
+body.dark-mode #darkModeToggle .fa-sun {
+    display: inline-block;
+}
+body.dark-mode #darkModeToggle .fa-moon {
+    display: none;
+}
+
+/* ====================================================== */
+/* TRANSPARENT HEADER LOGIC (CORRECTED - NO FLASH)        */
+/* ====================================================== */
+
+/* --- Initial Transparent State on Homepage & Details Page --- */
+.homepage .header,
+.movie-details-page .header {
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.15); */
+    /* REMOVED: position: absolute; */
+}
+
+/* Text & Icon colors for the transparent state */
+.homepage .header .header__menu ul li a,
+.homepage .header .user-menu .username,
+.homepage .header .logged-out-links a,
+.homepage .header .canvas__open,
+.homepage .header #darkModeToggle,
+.movie-details-page .header .header__menu ul li a,
+.movie-details-page .header .user-menu .username,
+.movie-details-page .header .logged-out-links a,
+.movie-details-page .header .canvas__open,
+.movie-details-page .header #darkModeToggle {
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.homepage .header .logged-out-links a.btn-primary {
+    background-color: var(--theme-primary-blue);
+    border: none;
+}
+
+/* --- Scrolled State (Solid Background) --- */
+/* This rule now applies when the user scrolls on EITHER page */
+.homepage .header.scrolled,
+.movie-details-page .header.scrolled {
+    background-color: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* Restore original text colors on scroll */
+.homepage .header.scrolled .header__menu ul li a,
+.homepage .header.scrolled .user-menu .username,
+.homepage .header.scrolled .logged-out-links a,
+.homepage .header.scrolled .canvas__open,
+.movie-details-page .header.scrolled .header__menu ul li a,
+.movie-details-page .header.scrolled .user-menu .username,
+.movie-details-page .header.scrolled .logged-out-links a,
+.movie-details-page .header.scrolled .canvas__open {
+    color: var(--theme-text-dark);
+    text-shadow: none;
+}
+
+/* --- Dark Mode adjustments --- */
+
+/* Dark mode transparent state */
+body.dark-mode .homepage .header,
+body.dark-mode .movie-details-page .header {
+    background-color: rgba(26, 26, 26, 0.2);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode SCROLLED state */
+body.dark-mode .homepage .header.scrolled,
+body.dark-mode .movie-details-page .header.scrolled {
+    background-color: #1a1a1a;
+    border-bottom: none;
+}

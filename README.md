@@ -1,9 +1,5 @@
 # online-movie-booking
-I doveloped this project using Core PHP,HTML,JavaScript,CSS,Bootstrap.
-
-# Note
-1. This project is for college and study only
-2. that is not use for Commercial project
+This project developed using Core PHP,HTML,JavaScript,CSS,Bootstrap.
 
 # Screenshot
 
@@ -17,3 +13,16 @@ I doveloped this project using Core PHP,HTML,JavaScript,CSS,Bootstrap.
 ## 3. Seat Book ##
 ![seat book](https://user-images.githubusercontent.com/104883953/167261039-e45bb084-ed5a-4b43-b8d2-132a16100d41.jpg)
 
+## 👩‍💻 Team Members
+
+- W.F Nirmal
+- N.Maleesha Methsahan
+- J. Mathurshan
+- Kavithra Nirmali
+- S.A Cynthia
+- J.K Nisansala
+
+## ⚖️ Credits
+
+This project is based on https://github.com/gosaliajainam/online-movie-booking.  
+We thank the original author for making this open-source! 🙌

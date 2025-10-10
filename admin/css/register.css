@@ -1,0 +1,111 @@
+/* =============================
+   Admin Register Page Theme
+   ============================= */
+
+/* Center the form on the page */
+.container {
+  min-height: calc(100vh - 60px); /* full viewport minus navbar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Card-like form */
+.col-md-4 {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px 25px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: none; /* remove hover pop effect */
+  width: 100%;
+  max-width: 500px;  /* fixed width for desktop */
+  box-sizing: border-box;
+}
+
+/* Heading */
+h4 {
+  color: #ff7b00;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Form Controls */
+.form-group label {
+  font-weight: 600;
+  color: #444;
+}
+
+.form-control {
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  box-shadow: none !important;
+  padding: 10px 12px;
+  width: 100%; /* fill card width */
+  box-sizing: border-box;
+  transition: all 0.3s;
+}
+
+.form-control:focus {
+  border-color: #ff7b00 !important;
+  box-shadow: none !important;
+}
+
+/* Small helper text */
+.form-text {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* Register Button */
+.register-btn {
+  width: 100%;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 10px;
+  background-color: #ff7b00;
+  border-color: #ff7b00;
+  color: #fff;
+  transition: all 0.3s;
+}
+
+.register-btn:hover {
+  background-color: #e66c00;
+  border-color: #e66c00;
+  transform: none;
+}
+
+/* Status Messages */
+.message {
+  display: block;
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+  .col-md-4 {
+    max-width: 400px; /* slightly smaller on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    min-height: auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .col-md-4 {
+    width: 100%;
+    max-width: 100%; /* full width on mobile */
+    padding: 25px 20px;
+  }
+}
+
+.row {
+  display: block;
+}

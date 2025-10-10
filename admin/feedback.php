@@ -25,8 +25,8 @@ if (!isset($_SESSION['admin'])) {
       	<div class="col-10">
       		<h2>Feedback</h2>
       	</div>
-      	<div class="col-2">
-      		<a href="#" data-toggle="modal" data-target="#add_feedback_modal" class="btn btn-primary btn-sm">Feedback detail</a>
+      	<div class="col-2 text-end">
+      		<a href="#" data-bs-toggle="modal" data-bs-target="#add_feedback_modal" class="btn btn-primary btn-sm">Feedback detail</a>
       	</div>
       </div>
       
@@ -36,9 +36,10 @@ if (!isset($_SESSION['admin'])) {
             <tr>
               <th>id</th>
               <th>Name</th>
-              <th>email</th>
-              <th>subject</th>
-              <th>massage</th>
+              <th>Email</th>
+              <th>Content</th>
+              <th>Edit</th>
+              <th>Delete</th>
             </tr>
           </thead>
           <tbody id="product_list">
@@ -56,16 +57,16 @@ if (mysqli_num_rows($result) > 0) {
               <td><?php echo $row['massage'];?></td>
               
               
-              <td><button data-toggle="modal" type="button" data-target="#edit_feedback_modal<?php echo $id;?>" class="btn btn-primary btn-sm">Edit Movie</button></td>
-              <td><button data-toggle="modal" type="button" data-target="#delete_feedback_modal<?php echo $id;?>" class="btn btn-danger btn-sm">Delete Movie</button></td>
+              <td><button data-bs-toggle="modal" type="button" data-bs-target="#edit_feedback_modal<?php echo $id;?>" class="btn btn-primary btn-sm">Edit Feedback</button></td>
+              <td><button data-bs-toggle="modal" type="button" data-bs-target="#delete_feedback_modal<?php echo $id;?>" class="btn btn-danger btn-sm">Delete Feedback</button></td>
             </tr>
 
  <div class="modal fade" id="delete_feedback_modal<?php echo $row['id'];?>" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Delete Movie</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title" id="exampleModalLabel">Delete Feedback</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -86,7 +87,7 @@ if (mysqli_num_rows($result) > 0) {
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Edit Feedback</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -109,13 +110,13 @@ if (mysqli_num_rows($result) > 0) {
             </div>
             <div class="col-12">
               <div class="form-group">
-                <label>Massage</label>
+                <label>Message</label>
                 <input class="form-control" name="edit_feedback_massage" id ="edit_massage" value="<?php echo $row['massage']; ?>">
               </div>
             </div>
             <div class="col-12">
             
-              <input type="submit" name="updatefeedback" id="updatefeedback" value="update" class="btn btn-primary">
+              <input type="submit" name="updatefeedback" id="updatefeedback" value="Update" class="btn btn-primary">
             </div>
           </div>
           
@@ -145,8 +146,8 @@ if (mysqli_num_rows($result) > 0) {
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Add Movie</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title" id="exampleModalLabel">Add Feedback</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -168,13 +169,13 @@ if (mysqli_num_rows($result) > 0) {
             </div>
             <div class="col-12">
               <div class="form-group">
-                <label>Massage</label>
+                <label>Message</label>
                 <textarea class="form-control" name="massage" id="massage" placeholder="Enter Your Massage"></textarea>
               </div>
             </div>
       
            <div class="col-12">
-              <input type="submit" name="add_feedback" class="btn btn-primary add-product" value="Add Product">
+              <input type="submit" name="add_feedback" class="btn btn-primary add-product" value="Add Feedback">
             </div>
           </div>
           

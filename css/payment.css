@@ -1,0 +1,225 @@
+/* css/payment.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display.swap');
+
+:root {
+    --theme-primary-blue: #0d6efd;
+    --theme-primary-green: #198754;
+    --theme-text-dark: #212529;
+    --theme-text-light: #6c757d;
+    --theme-light-gray-bg: #f8f9fa;
+    --theme-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    --theme-border-color: #dee2e6;
+    --theme-dark-card-bg: #2a3042;
+}
+
+body {
+    background-color: var(--theme-light-gray-bg);
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.payment-page-container {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--theme-text-dark);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* --- Shared Card Styles --- */
+.summary-card,
+.payment-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: var(--theme-card-shadow);
+    border: none;
+    height: 100%;
+}
+
+/* --- Booking Summary Card (Left) --- */
+.summary-card .card-header {
+    background-color: #fff;
+    border-bottom: 1px solid var(--theme-border-color);
+    padding: 20px 25px;
+    border-radius: 12px 12px 0 0;
+}
+.summary-card .card-header h5 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--theme-text-dark);
+    margin: 0;
+}
+.summary-card .card-header i {
+    color: var(--theme-primary-blue);
+    margin-right: 10px;
+}
+
+.summary-card .card-body {
+    padding: 25px;
+}
+.summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.summary-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: 16px;
+    border-bottom: 1px solid #f1f1f1;
+}
+.summary-list li:last-child {
+    border-bottom: none;
+}
+.summary-list .label {
+    font-weight: 600;
+    color: var(--theme-text-dark);
+}
+.summary-list .value {
+    color: var(--theme-text-light);
+    text-align: right;
+}
+
+.summary-card .card-footer {
+    background-color: var(--theme-primary-blue);
+    color: #fff;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 20px;
+    border-radius: 0 0 12px 12px;
+    border: none;
+}
+
+/* --- Payment Card (Right) --- */
+.payment-card {
+    background-color: var(--theme-dark-card-bg);
+    color: #fff;
+}
+.payment-card .card-header {
+    background-color: var(--theme-dark-card-bg);
+    border-bottom: 1px solid #495057;
+    padding: 20px 25px;
+    border-radius: 12px 12px 0 0;
+}
+.payment-card .card-header h5 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.payment-card .card-body {
+    padding: 25px;
+}
+.credit-card-logos {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+.credit-card-logos img {
+    height: 40px;
+    opacity: 1;
+    padding: 2px 2px 2px 2px;
+    background-color: #f1f1f1;
+    border-radius: 10px;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #ced4da;
+}
+.form-control {
+    background-color: #343a4e;
+    border: 1px solid #495057;
+    color: #fff;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* ====================================================== */
+/* START: CORRECTED STYLES FOR ALL FORM INPUTS            */
+/* ====================================================== */
+
+/* This rule now applies to BOTH text inputs AND dropdowns */
+.payment-card .form-control,
+.payment-card .form-select {
+    background-color: #343a4e !important; /* !important ensures override */
+    border: 1px solid #495057;
+    color: #fff !important;
+    border-radius: 8px;
+    padding: 7px;
+}
+
+/* This rule handles the :focus state for BOTH */
+.payment-card .form-control:focus,
+.payment-card .form-select:focus {
+    background-color: #343a4e;
+    border-color: var(--theme-primary-blue);
+    color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* This rule adds the custom arrow ONLY to the dropdowns */
+.payment-card .form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+}
+
+/* Styles the options inside the dropdown */
+.payment-card .form-select option {
+    background-color: var(--theme-dark-card-bg);
+    color: #fff;
+}
+
+/* Ensure placeholder text is visible */
+.payment-card .form-control::placeholder {
+    color: #868ca9;
+}
+/* ====================================================== */
+/* END: CORRECTED STYLES                                  */
+/* ====================================================== */
+.form-control:focus {
+    background-color: #343a4e;
+    border-color: var(--theme-primary-blue);
+    color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+.form-control::placeholder {
+    color: #868ca9;
+}
+
+.btn-pay {
+    background-color: var(--theme-primary-green);
+    border-color: var(--theme-primary-green);
+    color: #fff;
+    font-weight: 700;
+    padding: 8px;
+    border-radius: 8px;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.btn-pay:hover {
+    background-color: #157347;
+    border-color: #157347;
+}
+
+.validation-error {
+    color: #ff8a8a;
+    font-size: 14px;
+    margin-top: 5px;
+}

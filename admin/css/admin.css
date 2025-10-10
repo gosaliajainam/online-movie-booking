@@ -1,0 +1,454 @@
+/* =============================
+   Admin Panel Theme (Orange + Blue)
+   ============================= */
+
+/* Global Reset */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* =============================
+   Navbar
+   ============================= */
+.navbar {
+  background: linear-gradient(90deg, #ff6f00, #ff9f1c);
+  color: #fff !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  height: 60px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar .navbar-brand {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #fff !important;
+}
+
+.navbar .nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 6px;
+  transition: all 0.3s;
+  display: block;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.navbar .nav-link.current {
+  background-color: #00aaff !important;
+  color: #fff !important;
+  text-decoration: none;
+}
+
+.navbar .btn {
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 6px 14px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.navbar .btn:hover {
+  background-color: #fff !important;
+  color: #ff7b00 !important;
+}
+
+.navbar-brand {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.navbar .form-control-dark {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* =============================
+   Sidebar
+   ============================= */
+.sidebar {
+  background: #fff;
+  border-right: 1px solid #eee;
+  min-height: 100vh;
+  padding-top: 20px;
+  position: fixed;
+  top: 60px;       /* align under navbar */
+  width: 250px;
+  flex-shrink: 0;
+  z-index: 1020;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.sidebar .nav-link {
+  color: #444;
+  padding: 12px 25px;
+  margin: 5px 0;
+  border-radius: 0 20px 20px 0;
+  transition: all 0.3s;
+  display: block;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #ff7b00;
+  color: #fff !important;
+}
+
+.sidebar .nav-link.active {
+  background-color: #ffc068;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* =============================
+   Content Area
+   ============================= */
+
+
+.container-fluid {
+  margin-left: 260px;
+  width: auto;
+}
+
+
+
+/* =============================
+   Headings
+   ============================= */
+h2, h3, h4 {
+  color: #ff7b00;
+  margin-top: 20px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* =============================
+   Buttons
+   ============================= */
+.btn-primary {
+  background-color: #ff7b00 !important;
+  border-color: #ff7b00 !important;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #e66c00 !important;
+  border-color: #e66c00 !important;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background-color: #d62828 !important;
+  border-color: #d62828 !important;
+}
+
+.btn-success {
+  background-color: #38b000 !important;
+  border-color: #38b000 !important;
+}
+
+/* =============================
+   Tables
+   ============================= */
+.table {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table thead {
+  background-color: #ff7b00;
+  color: #fff;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #fff8f0;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #ffe6cc;
+}
+
+.table img.resize {
+  max-width: 80px;
+  max-height: 80px;
+  border-radius: 4px;
+}
+
+/* =============================
+   Forms & Inputs
+   ============================= */
+.form-control {
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  box-shadow: none !important;
+  padding: 8px 12px;
+  transition: all 0.3s;
+}
+
+.form-control:focus {
+  border-color: #ff7b00 !important;
+  box-shadow: 0 0 0 0.2rem rgba(255,123,0,0.25) !important;
+}
+
+label {
+  font-weight: 600;
+  color: #444;
+}
+
+input[type="checkbox"] {
+  margin-left: 5px;
+  margin-right: 10px;
+  transform: scale(1.1);
+}
+
+/* =============================
+   Modals
+   ============================= */
+.modal {
+  z-index: 1050 !important;
+}
+
+.modal-content {
+  border-radius: 15px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  background: linear-gradient(90deg, #ff7b00, #ff9f1c);
+  color: #fff !important;
+  border-bottom: none;
+  padding: 1rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-top: none;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal .form-control:focus {
+  border-color: #00aaff !important;
+  box-shadow: 0 0 6px rgba(0,170,255,0.2);
+}
+
+.modal .form-check input[type="checkbox"] {
+  transform: scale(1.2);
+  margin-right: 8px;
+}
+
+.modal .btn-primary {
+  background-color: #00aaff !important;
+  border-color: #00aaff !important;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.modal .btn-primary:hover {
+  background-color: #0077aa !important;
+  border-color: #0077aa !important;
+  transform: translateY(-1px);
+}
+
+/* =============================
+   Footer
+   ============================= */
+.footer {
+  padding: 15px;
+  text-align: center;
+  background: #fff;
+  border-top: 1px solid #eee;
+  color: #666;
+  font-size: 14px;
+}
+
+/* =============================
+   Font Awesome Icons
+   ============================= */
+.fa-trash-alt,
+.fa-pencil-alt {
+  color: #ff7b00;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.fa-trash-alt:hover,
+.fa-pencil-alt:hover {
+  color: #d94c00;
+}
+
+/* =============================
+   Add Movie Page Enhancements
+   ============================= */
+#add_movie_modal .form-group {
+  margin-bottom: 15px;
+}
+
+#add_movie_modal input[type="text"],
+#add_movie_modal input[type="file"],
+#add_movie_modal select,
+#add_movie_modal textarea {
+  transition: all 0.3s;
+}
+
+#add_movie_modal input:focus,
+#add_movie_modal select:focus,
+#add_movie_modal textarea:focus {
+  border-color: #00aaff;
+  box-shadow: 0 0 5px rgba(0,170,255,0.2);
+}
+
+#add_movie_modal textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+#add_movie_modal h5.modal-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+#add_movie_modal .btn-primary:hover {
+  background-color: #0077aa !important;
+  border-color: #0077aa !important;
+}
+
+/* =============================
+   Movie Gallery
+   ============================= */
+.movie-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+  padding: 0;
+}
+
+.movie-card {
+  cursor: pointer;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.movie-card .card-body {
+  padding: 15px;
+  flex: 1;
+}
+
+.movie-card h5 {
+  font-size: 1.1rem;
+  color: #ff7b00;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.movie-card p {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+
+
+/* -------------------------
+   Stack "title + button" rows
+   Targets rows where col-10 (title) and col-2 (button) are siblings.
+   ------------------------- */
+
+/* Modern browsers: use :has() if available (no JS needed) */
+.row:has(> .col-10 h2):has(> .col-2 .btn),
+.row:has(> .col-10 h1):has(> .col-2 .btn) {
+  flex-wrap: wrap; /* ensure children can wrap to new line */
+}
+
+/* Make both columns full width so button falls under title */
+.row:has(> .col-10 h2):has(> .col-2 .btn) > .col-10,
+.row:has(> .col-10 h2):has(> .col-2 .btn) > .col-2,
+.row:has(> .col-10 h1):has(> .col-2 .btn) > .col-10,
+.row:has(> .col-10 h1):has(> .col-2 .btn) > .col-2 {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+
+/* spacing & alignment for the moved button */
+.row:has(> .col-10 h2):has(> .col-2 .btn) > .col-2,
+.row:has(> .col-10 h1):has(> .col-2 .btn) > .col-2 {
+  margin-top: .5rem;
+  text-align: left;     /* change to right/center if you prefer */
+}
+
+/* Make the button inline-block so it doesn't stretch across full width */
+.row:has(> .col-10 h2):has(> .col-2 .btn) > .col-2 .btn,
+.row:has(> .col-10 h1):has(> .col-2 .btn) > .col-2 .btn {
+  display: inline-block;
+}
+
+/* -------------------------
+   JS fallback: class 'stacked-title' (for browsers without :has)
+   ------------------------- */
+.row.stacked-title {
+  flex-wrap: wrap;
+}
+.row.stacked-title > .col-10,
+.row.stacked-title > .col-2 {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+.row.stacked-title > .col-2 {
+  margin-top: .5rem;
+  text-align: left; /* change this if you want right-aligned button */
+}
+.row.stacked-title > .col-2 .btn {
+  display: inline-block;
+}
+
+
+
+
